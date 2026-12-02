@@ -82,6 +82,17 @@ function fromBase64(value: string): Uint8Array {
   return Uint8Array.from(binary, (character) => character.charCodeAt(0));
 }
 
+/**
+ * Web Crypto accepts BufferSource values backed by ArrayBuffer. TypeScript 7
+ * models typed arrays with ArrayBufferLike backing stores, so copy decoded
+ * bytes into a fresh ArrayBuffer before passing them to SubtleCrypto.
+ */
+function toArrayBuffer(bytes: Uint8Array): ArrayBuffer {
+  const copy = new Uint8Array(bytes.byteLength);
+  copy.set(bytes);
+  return copy.buffer;
+}
+
 async function getOrCreateUserKey(database: IDBDatabase, userId: string, storeName: "keys" | "outboxKeys" = "keys"): Promise<CryptoKey> {
   const existing = await requestValue<StoredKey | undefined>(
     database.transaction(storeName, "readonly").objectStore(storeName).get(userId)
@@ -117,11 +128,9 @@ async function encryptValue(key: CryptoKey, value: unknown): Promise<{ iv: strin
 }
 
 async function decryptValue<T>(key: CryptoKey, record: EncryptedRecord): Promise<T> {
-  const plaintext = await crypto.subtle.decrypt(
-    { name: "AES-GCM", iv: fromBase64(record.iv) },
-    key,
-    fromBase64(record.ciphertext)
-  );
+  const iv = toArrayBuffer(fromBase64(record.iv));
+  const ciphertext = toArrayBuffer(fromBase64(record.ciphertext));
+  const plaintext = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ciphertext);
   return JSON.parse(new TextDecoder().decode(plaintext)) as T;
 }
 
