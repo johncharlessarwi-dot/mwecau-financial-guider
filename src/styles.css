@@ -103,3 +103,7 @@ button,input,select,textarea{min-height:44px;max-width:100%}
 
 /* Form feedback and disabled-state refinements */
 :where(input,select,textarea)::placeholder{color:var(--muted);opacity:1}:where(button:disabled){opacity:.55;cursor:not-allowed}.sidebar a:focus-visible{outline-offset:3px}
+
+/* Typography hierarchy and resilient content sizing */
+:where(h1,h2,h3){text-wrap:balance}:where(p,li){text-wrap:pretty}.app-shell,.main-content{min-width:0}
+
