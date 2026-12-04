@@ -94,3 +94,16 @@
   .sidebar-open { visibility: visible; }
   .sidebar > * { flex-shrink: 0; }
 }
+
+/* Responsive financial dashboard and accessible controls */
+:where(a,button,input,select,textarea,[role="button"]):focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button,input,select,textarea{min-height:44px;max-width:100%}
+@media(max-width:850px){.sidebar{position:static;width:100%;min-height:auto}.app-shell{display:flex;flex-direction:column}.main,.main-content{margin-left:0!important;width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Form feedback and disabled-state refinements */
+:where(input,select,textarea)::placeholder{color:var(--muted);opacity:1}:where(button:disabled){opacity:.55;cursor:not-allowed}.sidebar a:focus-visible{outline-offset:3px}
+
+/* Typography hierarchy and resilient content sizing */
+:where(h1,h2,h3){text-wrap:balance}:where(p,li){text-wrap:pretty}.app-shell,.main-content{min-width:0}
+
