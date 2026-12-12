@@ -10,6 +10,8 @@
 
 # MWECau GUIDER
 
+[![Proprietary License](https://img.shields.io/badge/license-Proprietary-red.svg)](LICENSE)
+
 **Your Money. Your Decisions. Your Future.**
 
 MWECau GUIDER is an AI-powered personal accounting and financial management platform designed for individuals in Tanzania. It helps people record income and expenses, manage accounts, plan budgets, track savings and debts, and understand their financial position using clear, explainable insights.
