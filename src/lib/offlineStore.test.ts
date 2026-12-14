@@ -19,7 +19,7 @@ const fakeCrypto = {
   subtle: {
     generateKey: vi.fn(async () => ({ keyId: ++keyCounter } as unknown as CryptoKey)),
     encrypt: vi.fn(async (_algorithm: unknown, _key: unknown, plaintext: Uint8Array) => plaintext.slice().buffer),
-    decrypt: vi.fn(async (_algorithm: unknown, _key: unknown, ciphertext: Uint8Array) => ciphertext.slice().buffer)
+    decrypt: vi.fn(async (_algorithm: unknown, _key: unknown, ciphertext: ArrayBuffer) => ciphertext.slice(0))
   }
 } as unknown as Crypto;
 
