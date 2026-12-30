@@ -305,7 +305,7 @@ function DashboardApp() {
     <div className="app-shell">
       <aside className={`sidebar ${mobileNav ? "sidebar-open" : ""}`}>
         <div className="brand">
-          <div className="brand-mark christmas-brand"><Wallet size={21} /><span aria-hidden="true" className="christmas-hat">🎅</span></div>
+          <div className="brand-mark christmas-brand"><Wallet size={21} /><span aria-hidden="true" className="christmas-hat" /></div>
           <div><strong>MWECau <span>GUIDER</span></strong><small>PERSONAL FINANCE</small></div>
           <button className="icon-btn mobile-close" aria-label="Close navigation" onClick={() => setMobileNav(false)}><X size={19} /></button>
         </div>
@@ -456,5 +456,3 @@ function BudgetLine({label, amount, percent, color}: {label:string;amount:string
 
 export default function App() { return <AuthGate><DashboardApp /></AuthGate>; }
 
-/* Seasonal hat stays anchored to the existing brand symbol. */
-.christmas-brand{position:relative}.christmas-hat{position:absolute;top:-14px;right:-13px;font-size:16px;line-height:1;transform:rotate(12deg);filter:drop-shadow(0 1px 1px #0008);pointer-events:none}
