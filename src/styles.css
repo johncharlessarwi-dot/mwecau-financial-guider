@@ -94,3 +94,6 @@
   .sidebar-open { visibility: visible; }
   .sidebar > * { flex-shrink: 0; }
 }
+
+/* Proper Christmas hat graphic on the existing wallet brand mark. */
+.christmas-brand{position:relative}.christmas-hat{position:absolute;top:-13px;right:-12px;width:23px;height:18px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cpath d='M7 36C10 18 23 5 43 4c-1 12 5 23 13 31H7Z' fill='%23e53935'/%3E%3Cpath d='M5 34h54v8H5c-3 0-4-8 0-8Z' fill='%23fff'/%3E%3Ccircle cx='44' cy='6' r='5' fill='%23fff'/%3E%3C/svg%3E");background-size:contain;background-position:center;background-repeat:no-repeat;pointer-events:none}
