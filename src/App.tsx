@@ -436,7 +436,7 @@ function DashboardApp() {
             <button className="secondary-btn" onClick={() => setTab("Transactions")}>View transactions</button>
           </section>}
           {tab === "AI Accountant" && <section className="panel ai-panel"><div className="ai-orb"><Sparkles size={28}/></div><span className="insight-label">MWECau GUIDER INTELLIGENCE</span><h2>Your personal AI accountant.</h2><p>Ask questions about budgeting, spending habits and financial planning. AI advice will be connected to your verified financial records in a later phase.</p><div className="ai-example"><span>Try asking</span><button onClick={() => setQuery("food")}>How much did I spend on food?</button><button onClick={() => setQuery("income")}>How can I plan my monthly income?</button></div><div className="coming-soon"><Sparkles size={15}/> AI assistant is not connected in this demo build.</div></section>}
-          <footer className="footer"><span>MWECau GUIDER <i>·</i> Built for smarter financial habits in Tanzania</span><span>Designed & developed by <b>JOHN ONLINE SERVICES AND APPLICATIONS</b> · Developer: <b>John Charles Sarwi</b> · <a href="https://john-charles-sarwi-portfolio.vercel.app/" target="_blank" rel="noreferrer">Portfolio</a></span></footer>
+          <footer className="footer"><span>MWECau GUIDER <i>·</i> Happy New Year 2027 · © 2027 · Built for smarter financial habits in Tanzania</span><span>Designed & developed by <b>JOHN ONLINE SERVICES AND APPLICATIONS</b> · Developer: <b>John Charles Sarwi</b> · <a href="https://john-charles-sarwi-portfolio.vercel.app/" target="_blank" rel="noreferrer">Portfolio</a></span></footer>
         </div>
       </main>
 
